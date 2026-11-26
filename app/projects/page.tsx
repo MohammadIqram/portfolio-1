@@ -1,16 +1,10 @@
 import Link from "next/link";
 
 const projects = [
-  ["CASE STUDY 01", "Aura Luxury Commerce", "Sub-second luxury storefronts powered by Salesforce CC with incremental edge rendering.", "react-next salesforce", true],
-  ["TELEMETRY 02", "Synapse Engine", "Distributed telemetry ingest handling 250k concurrent WebSocket sessions.", "node-nest cloud", false],
-  ["AI DOCUMENT PIPELINE", "Creatiview Cloud", "Enterprise OCR indexing pipeline processing millions of documents.", "cloud node-nest", false],
-  ["DESIGN SYSTEM", "Verve Design System", "A multi-brand token engine and accessible React primitives adopted by 14 global teams.", "react-next design-eng", false],
-  ["CREATIVE COMPUTING", "Echo Soundscape", "Spatial audio generative engine pairing WebAudio API with reactive Three.js.", "design-eng react-next", false],
-  ["MOBILE WEB3 WALLET", "Kite Fintech", "Zero-trust, banking-grade mobile interface with passkeys and low-bandwidth verification.", "react-next cloud", true],
-  ["MULTIPLAYER CANVAS", "Loom Canvas", "Real-time collaborative diagramming substrate with 1ms optimistic UI updates.", "react-next node-nest design-eng", true],
-  ["PUBLISHING ENGINE", "Chronicle CMS", "Minimalist publishing environment for long-form editorial teams.", "react-next cloud", false],
-  ["GRAPH ALGORITHM", "Atlas Optimizer", "Heuristic routing engine reducing metropolitan fleet idle time.", "node-nest cloud", false],
-  ["SHADER SANDBOX", "Prism Shader Lab", "High-frequency raw GLSL playground for spectrum-reactive uniforms.", "design-eng", false],
+  ["FEATURED PROJECT", "Jobflix", "A job discovery and career platform designed for fast, accessible access to relevant opportunities.", "nextjs react web-app", true, "https://www.jobflix.in"],
+  ["PROJECT 02", "Sharwings", "A polished digital experience built for clear, responsive, and professional brand presence.", "web-platform responsive ui", false, "https://sharwings.in"],
+  ["PROJECT 03", "ResumeAssist AI", "An AI-assisted resume product for creating, improving, and tailoring professional resumes.", "ai react vercel", false, "https://resumeassist-ai.vercel.app"],
+  ["PROJECT 04", "Baraem Abu Dhabi", "A polished web presence with clear information architecture and an accessible brand experience.", "website responsive brand", true, "https://baraemabudhabi.ae"],
 ] as const;
 
 export default function ProjectsPage() {
@@ -25,10 +19,10 @@ export default function ProjectsPage() {
         <div className="catalogue-metrics"><div><span>Production</span><strong>99.98%</strong></div><div><span>Scale Peak</span><strong>2.4M req/s</strong></div></div>
       </section>
       <section className="archive-grid">
-        {projects.map(([label, title, description, tags, wide]) => (
+        {projects.map(([label, title, description, tags, wide, url]) => (
           <article className={`archive-card ${wide ? "wide" : ""}`} key={title}>
             <span className="case">{label}</span>
-            <div><h2>{title}</h2><p>{description}</p><div className="tags">{tags.split(" ").map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+            <div><h2>{title}</h2><p>{description}</p><div className="tags">{tags.split(" ").map((tag) => <span key={tag}>{tag}</span>)}</div><a href={url} target="_blank" rel="noopener noreferrer">Visit live site ↗</a></div>
           </article>
         ))}
       </section>
