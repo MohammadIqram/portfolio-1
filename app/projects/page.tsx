@@ -22,6 +22,7 @@ export default function ProjectsPage() {
         {projects.map(([label, title, description, tags, wide, url]) => (
           <article className={`archive-card ${wide ? "wide" : ""}`} key={title}>
             <span className="case">{label}</span>
+            <div className="archive-preview"><iframe src={url} title={`${title} live preview`} loading="lazy" referrerPolicy="no-referrer" /><a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} in a new tab`}>↗</a></div>
             <div><h2>{title}</h2><p>{description}</p><div className="tags">{tags.split(" ").map((tag) => <span key={tag}>{tag}</span>)}</div><a href={url} target="_blank" rel="noopener noreferrer">Visit live site ↗</a></div>
           </article>
         ))}
