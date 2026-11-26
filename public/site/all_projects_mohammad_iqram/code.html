@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}#cursor-follower{pointer-events:none;position:fixed;width:32px;height:32px;border:1px solid #725b39;border-radius:50%;top:0;left:0;z-index:9999;transition:transform 0.1s cubic-bezier(0.2,0,0.2,1),opacity 0.2s ease,border-color 0.2s ease;transform:translate(-50%,-50%);}#cursor-dot{pointer-events:none;position:fixed;width:4px;height:4px;background-color:#1f1b17;border-radius:50%;top:0;left:0;z-index:10000;transform:translate(-50%,-50%);}.cursor-hover #cursor-follower{width:48px;height:48px;background-color:rgba(114,91,57,0.06);border-color:#1f1b17;}#curtain-transition{position:fixed;inset:0;background-color:#fff8f4;z-index:9998;pointer-events:none;opacity:0;transition:opacity 0.4s cubic-bezier(0.25,1,0.5,1);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-lowest": "#ffffff",
+          "primary": "#000000",
+          "on-secondary-fixed": "#281801",
+          "on-error": "#ffffff",
+          "on-surface": "#1f1b17",
+          "secondary": "#725b39",
+          "secondary-container": "#fedeb3",
+          "surface": "#fff8f4",
+          "surface-container": "#f5ece6",
+          "surface-variant": "#eae1da",
+          "primary-container": "#1f1b17",
+          "tertiary-fixed-dim": "#ffb68b",
+          "surface-container-high": "#f0e6e0",
+          "on-secondary-fixed-variant": "#584324",
+          "on-tertiary-container": "#b6744b",
+          "on-tertiary-fixed-variant": "#6d3915",
+          "surface-dim": "#e1d8d2",
+          "background": "#fff8f4",
+          "on-primary": "#ffffff",
+          "inverse-primary": "#cec5be",
+          "on-tertiary-fixed": "#321200",
+          "on-tertiary": "#ffffff",
+          "surface-bright": "#fff8f4",
+          "outline-variant": "#cfc5bc",
+          "tertiary-fixed": "#ffdbc8",
+          "outline": "#7e766f",
+          "tertiary": "#000000",
+          "tertiary-container": "#321200",
+          "surface-tint": "#645d58",
+          "primary-fixed-dim": "#cec5be",
+          "on-secondary-container": "#78603f",
+          "on-surface-variant": "#4c463f",
+          "on-secondary": "#ffffff",
+          "on-primary-container": "#8a827d",
+          "secondary-fixed-dim": "#e0c299",
+          "on-background": "#1f1b17",
+          "surface-container-low": "#fbf2eb",
+          "on-primary-fixed-variant": "#4b4641",
+          "error": "#ba1a1a",
+          "on-error-container": "#93000a",
+          "inverse-surface": "#34302b",
+          "error-container": "#ffdad6",
+          "inverse-on-surface": "#f8efe8",
+          "on-primary-fixed": "#1f1b17",
+          "surface-container-highest": "#eae1da",
+          "primary-fixed": "#eae1da",
+          "secondary-fixed": "#fedeb3"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "gutter-desktop": "2.5rem",
+          "space-xs": "0.375rem",
+          "space-xl": "3.5rem",
+          "space-md": "1.25rem",
+          "margin-desktop": "4.5rem",
+          "margin": "1.25rem",
+          "space-sm": "0.75rem",
+          "margin-tablet": "2.5rem",
+          "space-lg": "2rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "meta-mono": [
+            "Space Mono"
+          ],
+          "display-lg": [
+            "Playfair Display"
+          ],
+          "display-lg-mobile": [
+            "Playfair Display"
+          ],
+          "headline-md": [
+            "Playfair Display"
+          ],
+          "body-lg": [
+            "DM Sans"
+          ],
+          "body-md": [
+            "DM Sans"
+          ],
+          "headline-sm": [
+            "Playfair Display"
+          ],
+          "body-sm": [
+            "DM Sans"
+          ],
+          "display-xl-mobile": [
+            "Playfair Display"
+          ],
+          "meta-mono-bold": [
+            "Space Mono"
+          ],
+          "display-xl": [
+            "Playfair Display"
+          ]
+        },
+        "fontSize": {
+          "meta-mono": [
+            "0.75rem",
+            {
+              "lineHeight": "1.4",
+              "letterSpacing": "0.12em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg": [
+            "3.25rem",
+            {
+              "lineHeight": "1.15",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-lg-mobile": [
+            "2.25rem",
+            {
+              "lineHeight": "1.2",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "2rem",
+            {
+              "lineHeight": "1.25",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "1.125rem",
+            {
+              "lineHeight": "1.65",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "1rem",
+            {
+              "lineHeight": "1.6",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "1.5rem",
+            {
+              "lineHeight": "1.35",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "0.875rem",
+            {
+              "lineHeight": "1.5",
+              "fontWeight": "400"
+            }
+          ],
+          "display-xl-mobile": [
+            "2.75rem",
+            {
+              "lineHeight": "1.1",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "400"
+            }
+          ],
+          "meta-mono-bold": [
+            "0.6875rem",
+            {
+              "lineHeight": "1.4",
+              "letterSpacing": "0.15em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-xl": [
+            "4.5rem",
+            {
+              "lineHeight": "1.05",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-fixed"><div class="hidden md:block" id="cursor-follower"></div><div class="hidden md:block" id="cursor-dot"></div><div aria-hidden="true" id="curtain-transition"></div><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(26,22,18,0.03)]"><div class="h-20 w-full px-gutter md:px-gutter-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><a class="flex items-center gap-space-sm group" data-path="overview" href="#"><img alt="Mohammad Iqram Monogram Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBMjXdedZaZ0b52rkHKQJWJuMATvrq9f82gaT7R_4v5UD62JZN0Hjen33rAkYg0dn1xUABUQFz6EUedMWMiA3RBUVORUfrhbeyZ35tMSmqn-gA7ciEXzax0OFRXKCNveZavfS4kr0uVLeoXPa7wbxuGA5JDdMDxXHlgBZZLw6gyFlF1PtDfJmpLszWFMj7pmxl8brDyt_9bUWmjQYavU1TGqgLYbHqK8PFOdde6C5Nm"/><div class="flex flex-col"><span class="font-headline-sm text-body-md text-on-surface leading-tight font-medium">Mohammad Iqram</span><span class="font-meta-mono text-meta-mono text-secondary tracking-widest uppercase">Software Engineer · NYC / Remote</span></div></a></div><nav class="hidden xl:flex items-center gap-space-md" data-active-classes="text-on-surface underline decoration-secondary underline-offset-8 font-medium"><a class="font-body-sm text-body-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="overview" href="#">Overview</a><a class="font-body-sm text-body-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="about" href="#">About</a><a class="font-body-sm text-body-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="selected-work" href="#">Selected Work</a><a aria-current="page" class="uppercase tracking-widest transition-colors py-1 text-on-surface underline decoration-secondary underline-offset-8 font-medium" data-path="all-projects" href="#">All Projects</a><a class="font-body-sm text-body-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="kind-words" href="#">Kind Words</a><a class="font-body-sm text-body-sm uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-sm"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-surface-container-low"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-meta-mono text-meta-mono text-on-surface-variant uppercase tracking-wider">Available Q2/Q3</span></div><a class="inline-flex items-center justify-center px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm hover:bg-secondary transition-colors duration-200" data-path="contact" href="#">Let's Talk</a><a class="block p-0.5 rounded-full ring-1 ring-secondary-container" data-path="about" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPw8UXaUdKnNhJk9wpm_rbRrtHhh5jrNAVXvVCV4ymfqG6a-oFYuTvNjqYiA0gWVRKk7P3rNCYkGCZz-Ex1B1Ezhtq7rQ72ukGNBWMz_Z3mbTjZkjZhHNZqt-gfoPLBXhg1wLxd0nvugcXXC56TGj5ZWslkbEk4B9iYmkGbeI-4qhpPchm-QiXqSMMKE42CTJ1LAUgsmEek62kRGOaID9V1pBMsb4vymXq8RNXTio"/></a></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Sticky Sub-Navigation Bar -->
+<aside aria-label="Archive Navigation" class="sticky top-20 z-40 w-full bg-surface/90 backdrop-blur-md px-gutter md:px-gutter-desktop py-space-sm shadow-sm transition-all duration-300">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-space-sm">
+<a class="group inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low text-secondary hover:text-on-surface hover:shadow-md transition-all duration-300" data-path="overview" href="#">
+<span class="material-symbols-outlined text-sm transition-transform duration-200 group-hover:-translate-x-1">arrow_back</span>
+<span class="font-meta-mono text-meta-mono tracking-widest uppercase">Return to Overview</span>
+</a>
+<div class="hidden sm:flex items-center gap-space-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-meta-mono text-meta-mono text-on-surface-variant uppercase tracking-widest">Archive Folio • Vol. IV</span>
+</div>
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container">
+<span class="font-meta-mono text-meta-mono text-on-surface font-medium" id="stats-badge">10 Documented Works</span>
+</div>
+</div>
+</aside>
+<!-- Editorial Magazine Title Strip -->
+<section class="w-full px-gutter md:px-gutter-desktop pt-space-xl pb-space-lg">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="space-y-space-sm max-w-3xl">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="font-meta-mono text-meta-mono uppercase tracking-widest">Index / Catalogue Raisonné</span>
+<span class="w-8 h-px bg-secondary-container"></span>
+<span class="font-meta-mono text-meta-mono">2020 — 2025</span>
+</div>
+<h1 class="font-display-xl text-display-xl text-on-surface tracking-tight">
+          All <span class="italic font-display-xl text-secondary">Projects</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+          Everything I've shipped — from experimental WebGL micro-interactions to high-concurrency enterprise distributed architectures, chronicled with deliberate craft.
+        </p>
+</div>
+<!-- Quick Metrics Ribbon -->
+<div class="flex items-center gap-space-lg bg-surface-container-low p-space-md rounded-xl shadow-sm">
+<div>
+<span class="block font-meta-mono-bold text-meta-mono-bold text-secondary uppercase">Production</span>
+<span class="font-display-lg text-headline-md text-on-surface">99.98%</span>
+</div>
+<div class="w-px h-10 bg-outline-variant/30"></div>
+<div>
+<span class="block font-meta-mono-bold text-meta-mono-bold text-secondary uppercase">Scale Peak</span>
+<span class="font-display-lg text-headline-md text-on-surface">2.4M req/s</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Filter Pill Bar -->
+<section class="w-full px-gutter md:px-gutter-desktop pb-space-xl">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center gap-space-xs" id="filter-container">
+<button class="filter-pill px-space-md py-2 rounded-full font-meta-mono text-meta-mono uppercase tracking-wider transition-all duration-200 bg-secondary text-surface-container-lowest shadow-sm" data-filter="all" type="button">
+        All
+      </button>
+<button class="filter-pill px-space-md py-2 rounded-full font-meta-mono text-meta-mono uppercase tracking-wider transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-filter="react-next" type="button">
+        React &amp; Next.js
+      </button>
+<button class="filter-pill px-space-md py-2 rounded-full font-meta-mono text-meta-mono uppercase tracking-wider transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-filter="node-nest" type="button">
+        Node &amp; NestJS
+      </button>
+<button class="filter-pill px-space-md py-2 rounded-full font-meta-mono text-meta-mono uppercase tracking-wider transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-filter="salesforce" type="button">
+        Salesforce
+      </button>
+<button class="filter-pill px-space-md py-2 rounded-full font-meta-mono text-meta-mono uppercase tracking-wider transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-filter="cloud" type="button">
+        Firebase &amp; Cloud
+      </button>
+<button class="filter-pill px-space-md py-2 rounded-full font-meta-mono text-meta-mono uppercase tracking-wider transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-filter="design-eng" type="button">
+        Design Engineering
+      </button>
+</div>
+</section>
+<!-- Editorial Magazine Masonry Grid -->
+<section class="w-full px-gutter md:px-gutter-desktop pb-space-xl">
+<div class="max-w-7xl mx-auto space-y-space-lg" id="projects-grid">
+<!-- Row 1: Asymmetric 65% / 35% Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Card 1 (Wide 65% - 8 cols) -->
+<article class="project-card lg:col-span-8 group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[460px]" data-category="react-next salesforce">
+<!-- Hero Background Canvas with Watermark & Image -->
+<div class="relative w-full h-64 overflow-hidden bg-gradient-to-tr from-secondary-container via-surface-container to-surface-container-low flex items-center justify-between p-space-lg">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-25 group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist high-fashion editorial product landing page showing serene architectural layout with luxury warm lighting in tones of cream, wheat gold, and terracotta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTVUJreBgS4j9PcNv0pJNvOJYnjJr_G98fr5VcI1Fk8-UJNJBFtB31HxxJg-GrvantKQKGPbYT_7Orz7q82CPZ123Edm2GnQuTumxsqEUjw0pnYZY9VHGvF4TzDeCdV47EKmnxzWwNuaV0yYspAsEJYOzFcRjIah8YOoeXsnMOIS1BW_51Hoi5qdJ0O_cerN4HWrFi5jbZ0XNp81EaXGjxZlJDsxifvvod77jfdt8"/>
+<div class="relative z-10">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase tracking-widest text-on-secondary-fixed bg-surface/80 backdrop-blur-sm px-space-xs py-1 rounded">Case Study 01</span>
+<p class="font-display-lg text-headline-md text-on-surface mt-space-xs">Aura Luxury Commerce</p>
+</div>
+<span class="select-none font-display-xl text-display-xl italic text-secondary/15 absolute right-4 bottom-2 pointer-events-none">Aura</span>
+</div>
+<!-- Bottom Summary Rest State -->
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary uppercase tracking-wider">Next.js 14 • Salesforce Commerce • Edge Cache</span>
+<span class="font-meta-mono-bold text-meta-mono-bold text-secondary bg-secondary-container/40 px-2 py-0.5 rounded">+42% Conversion</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Sub-second luxury headless storefront integrating Salesforce B2C with incremental edge hydration and custom cart sync microservices.
+              </p>
+</div>
+<div class="pt-space-md flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary font-medium">Explore Details →</span>
+<span class="material-symbols-outlined text-secondary text-lg">open_in_new</span>
+</div>
+</div>
+<!-- Slide-up Interactive Terracotta Hover Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-xl flex flex-col justify-between opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono uppercase tracking-widest text-secondary-fixed">Architecture Breakdown</span>
+<span class="font-meta-mono-bold text-meta-mono-bold bg-secondary/40 text-on-primary px-space-xs py-1 rounded">280ms TTI</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-primary">Aura Headless Monolith to Edge</h2>
+<p class="font-body-md text-body-md text-inverse-primary leading-relaxed">
+                Engineered a performant composable storefront powering global couture launches. Implemented stale-while-revalidate ISR, distributed cart reconciliation via Edge Workers, and sub-100ms algorithmic search.
+              </p>
+<div class="flex flex-wrap gap-space-xs pt-space-xs">
+<span class="px-space-xs py-1 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">Next.js App Router</span>
+<span class="px-space-xs py-1 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">Salesforce OCAPI</span>
+<span class="px-space-xs py-1 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">TypeScript</span>
+<span class="px-space-xs py-1 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">Tailwind CSS</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-space-md">
+<button class="open-modal-btn px-space-md py-2.5 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors inline-flex items-center gap-space-xs" data-project="aura" type="button">
+<span>View Full Specimen</span>
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<a class="px-space-md py-2.5 rounded-lg bg-surface/10 text-on-primary font-body-sm text-body-sm hover:bg-surface/20 transition-colors inline-flex items-center gap-space-xs" href="#">
+<span>Live URL</span>
+<span class="material-symbols-outlined text-sm">arrow_outward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 2 (Tall 35% - 4 cols) -->
+<article class="project-card lg:col-span-4 group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[460px]" data-category="node-nest cloud">
+<div class="relative w-full h-52 overflow-hidden bg-gradient-to-br from-surface-container-high via-surface-variant to-secondary-container p-space-lg flex items-center justify-between">
+<div class="relative z-10">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase tracking-widest text-on-surface-variant bg-surface/80 px-space-xs py-1 rounded">Telemetry 02</span>
+<p class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Synapse Engine</p>
+</div>
+<span class="select-none font-display-xl text-headline-md italic text-on-surface/10 absolute right-3 bottom-1 pointer-events-none">RT</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary uppercase tracking-wider">Node • NestJS • Redis Streams</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Distributed telemetry ingest engine handling 250k concurrent WebSocket sockets with backpressure mitigation.
+              </p>
+<!-- Mini telemetry visual inline sparkline -->
+<div class="pt-space-xs">
+<svg class="w-full h-8 text-secondary" fill="none" viewbox="0 0 100 20">
+<path d="M0 15 Q 15 5, 30 14 T 60 8 T 85 17 T 100 5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-secondary font-medium">Inspect Cluster →</span>
+<span class="material-symbols-outlined text-secondary text-lg">memory</span>
+</div>
+</div>
+<!-- Slide-up Hover Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-lg flex flex-col justify-between opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div class="space-y-space-xs">
+<span class="font-meta-mono text-meta-mono uppercase tracking-widest text-secondary-fixed">Distributed Node Infra</span>
+<h2 class="font-headline-sm text-headline-sm text-on-primary">Synapse Real-Time Engine</h2>
+<p class="font-body-sm text-body-sm text-inverse-primary">
+                Multi-region pub/sub message broker using NestJS microservices, Redis Streams consumer groups, and Prometheus custom metrics collectors.
+              </p>
+<div class="flex flex-wrap gap-1 pt-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">NestJS</span>
+<span class="px-2 py-0.5 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">Redis</span>
+<span class="px-2 py-0.5 rounded bg-surface/10 text-inverse-primary font-meta-mono text-meta-mono">Docker</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-sm">
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm text-center hover:bg-secondary-container transition-colors" data-project="synapse" type="button">
+                Read Whitepaper
+              </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Row 2: 3 Equal Columns (33% each) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 3: Crestview Cloud -->
+<article class="project-card group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[420px]" data-category="cloud node-nest">
+<div class="w-full h-44 bg-surface-container-high relative p-space-md overflow-hidden flex flex-col justify-between">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase text-on-surface-variant bg-surface/90 px-space-xs py-0.5 rounded w-max">AI Document Pipeline</span>
+<span class="font-display-lg text-display-lg italic text-secondary/20 absolute -right-2 -bottom-4 pointer-events-none">CV</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface relative z-10">Crestview Cloud</h3>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Enterprise OCR indexing pipeline processing multi-format financial filings with Pinecone vector search and automated semantic classification.
+            </p>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">GCP • PyTorch • Node</span>
+<span class="material-symbols-outlined text-secondary text-sm">chevron_right</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-md flex flex-col justify-between opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Document Intelligence</span>
+<p class="font-headline-sm text-headline-sm mt-1">Crestview Cloud</p>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Processed over 1.4 million confidential contracts with 99.4% OCR precision and instantaneous contextual semantic query retrieval.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="crestview" type="button">
+              View Architectural Spec
+            </button>
+</div>
+</article>
+<!-- Card 4: Verve Design System -->
+<article class="project-card group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[420px]" data-category="react-next design-eng">
+<div class="w-full h-44 bg-surface-container relative p-space-md overflow-hidden flex flex-col justify-between">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase text-on-surface-variant bg-surface/90 px-space-xs py-0.5 rounded w-max">Design Systems</span>
+<span class="font-display-lg text-display-lg italic text-secondary/20 absolute -right-2 -bottom-4 pointer-events-none">VR</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface relative z-10">Verve Design System</h3>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Multi-brand token engine and accessible React primitives adopted by 14 global product squads with zero WCAG AA regressions.
+            </p>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">React • Radix • Figma Tokens</span>
+<span class="material-symbols-outlined text-secondary text-sm">palette</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-md flex flex-col justify-between opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Core UI Infrastructure</span>
+<p class="font-headline-sm text-headline-sm mt-1">Verve System</p>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Automated CI/CD pipeline translating Figma tokens directly to CSS variables and React component variants with automated visual regression tests.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="verve" type="button">
+              Explore Component Lab
+            </button>
+</div>
+</article>
+<!-- Card 5: Echo Soundscape -->
+<article class="project-card group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[420px]" data-category="design-eng react-next">
+<div class="w-full h-44 bg-surface-container-low relative p-space-md overflow-hidden flex flex-col justify-between">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase text-on-surface-variant bg-surface/90 px-space-xs py-0.5 rounded w-max">Creative Computing</span>
+<span class="font-display-lg text-display-lg italic text-secondary/20 absolute -right-2 -bottom-4 pointer-events-none">ES</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface relative z-10">Echo Soundscape</h3>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Spatial audio generative engine pairing the WebAudio API with reactive Three.js frequency shaders for ambient meditation.
+            </p>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">WebAudio • Three.js • GLSL</span>
+<span class="material-symbols-outlined text-secondary text-sm">graphic_eq</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-md flex flex-col justify-between opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Experimental Audio</span>
+<p class="font-headline-sm text-headline-sm mt-1">Echo Soundscape</p>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Real-time biquad harmonic synthesis and custom fragment noise shaders simulating organic acoustic dampening.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="echo" type="button">
+              Launch Audio Player
+            </button>
+</div>
+</article>
+</div>
+<!-- Row 3: Split 40% / 60% -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Card 6: Kite Fintech (40% - 5 cols) -->
+<article class="project-card lg:col-span-5 group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[440px]" data-category="react-next cloud">
+<div class="relative w-full h-56 bg-surface-container-high p-space-lg flex flex-col justify-between overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-20 group-hover:scale-105 transition-transform duration-700" data-alt="Close up architectural detail of sleek mobile fintech payment confirmation card on warm off-white linen background with golden typographic accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQnSjqDLHxhjcYHqMZA34RsDL0Cp7RZQVnbPWnmSZdKS0cBVPJPzEmOjPNrs7G3F691tQedGrUrAMcAXySbmpNG2zpWqEA-ykFEXrhcZ5sPoGD_WvUwC-HRy4SouCf8Lru0-Wm3cmym1cDnJ5Lzv1K25TXECzj1ibbczo0IS6HNEoBpo_HUj3Hx-bGfD5OEUObjc0sSUXHCB9_VUg0f6vq3MCnitYKwmOX_wPXf2Y"/>
+<span class="relative z-10 font-meta-mono-bold text-meta-mono-bold uppercase tracking-widest text-on-surface-variant bg-surface/90 px-space-xs py-1 rounded w-max">Mobile Web PWA</span>
+<div class="relative z-10">
+<p class="font-headline-md text-headline-md text-on-surface">Kite Fintech</p>
+<span class="font-meta-mono text-meta-mono text-secondary">Zero-trust banking flow</span>
+</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Encrypted mobile web wallet interface designed for low-bandwidth environments with biometric WebAuthn verification.
+            </p>
+<div class="pt-space-md flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">React • WebAuthn • Cloudflare</span>
+<span class="material-symbols-outlined text-secondary">lock</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-lg flex flex-col justify-between opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Fintech Engineering</span>
+<h2 class="font-headline-sm text-headline-sm text-on-primary mt-1">Kite Mobile Core</h2>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Engineered end-to-end tokenized payment execution adhering to strict PCI-DSS regulations with sub-50KB bundle payloads.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2.5 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="kite" type="button">
+              Read Security Audit
+            </button>
+</div>
+</article>
+<!-- Card 7: Loom Collaborative Canvas (60% - 7 cols) -->
+<article class="project-card lg:col-span-7 group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[440px]" data-category="react-next node-nest design-eng">
+<div class="relative w-full h-56 bg-surface-container p-space-lg flex flex-col justify-between overflow-hidden">
+<div class="flex items-center justify-between relative z-10">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase tracking-widest text-on-surface-variant bg-surface/90 px-space-xs py-1 rounded">Multiplayer CRDT</span>
+<span class="font-meta-mono text-meta-mono text-secondary bg-surface-container-lowest/80 px-2 py-0.5 rounded">&lt;16ms Sync Latency</span>
+</div>
+<div class="relative z-10">
+<p class="font-display-lg text-headline-md text-on-surface">Loom Canvas</p>
+<span class="font-meta-mono text-meta-mono text-on-surface-variant">Real-time collaborative diagramming substrate</span>
+</div>
+<span class="select-none font-display-xl text-display-xl italic text-secondary/15 absolute right-4 bottom-0 pointer-events-none">Loom</span>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              High-frequency multi-user infinite canvas leveraging Yjs CRDTs, binary WebSockets, and WebGL rendering for thousands of concurrent nodes.
+            </p>
+<div class="pt-space-md flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">Yjs • Canvas API • WebSockets</span>
+<span class="material-symbols-outlined text-secondary">draw</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-xl flex flex-col justify-between opacity-0 translate-y-8 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Distributed State Architecture</span>
+<h2 class="font-headline-md text-headline-md text-on-primary mt-1">Loom Multi-Client State Sync</h2>
+<p class="font-body-md text-body-md text-inverse-primary mt-2">
+                Architected conflict-free distributed document replication over peer-assisted WebRTC mesh channels with automatic fallbacks.
+              </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="open-modal-btn px-space-md py-2.5 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="loom" type="button">
+                View Interactive Sandbox
+              </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Row 4: 3 Curated Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 8: Chronicle CMS -->
+<article class="project-card group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[400px]" data-category="react-next cloud">
+<div class="w-full h-40 bg-surface-container-low p-space-md flex flex-col justify-between">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase text-on-surface-variant bg-surface/90 px-space-xs py-0.5 rounded w-max">Publishing Engine</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Chronicle CMS</h3>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Minimalist prose publishing environment for long-form essays, featuring live Git sync and offline IndexedDB autosave.
+            </p>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">Next.js • MDX • IndexedDB</span>
+<span class="material-symbols-outlined text-secondary text-sm">edit_note</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-md flex flex-col justify-between opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Editorial Tech</span>
+<p class="font-headline-sm text-headline-sm mt-1">Chronicle CMS</p>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Distraction-free Markdown editor with custom typography engines and typographic grid constraints.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="chronicle" type="button">
+              Open Specification
+            </button>
+</div>
+</article>
+<!-- Card 9: Atlas Route Optimizer -->
+<article class="project-card group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[400px]" data-category="node-nest cloud">
+<div class="w-full h-40 bg-surface-container-high p-space-md flex flex-col justify-between">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase text-on-surface-variant bg-surface/90 px-space-xs py-0.5 rounded w-max">Graph Algorithms</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Atlas Optimizer</h3>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Heuristic vehicle routing engine calculating constrained multi-stop schedules across metropolitan traffic networks.
+            </p>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">Node.js • C++ Addons • Mapbox</span>
+<span class="material-symbols-outlined text-secondary text-sm">alt_route</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-md flex flex-col justify-between opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Computational Logistics</span>
+<p class="font-headline-sm text-headline-sm mt-1">Atlas Optimizer</p>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Reduced average vehicle delivery fuel expenditures by 18.3% via specialized simulated annealing routing routines.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="atlas" type="button">
+              View Route Graphs
+            </button>
+</div>
+</article>
+<!-- Card 10: Prism Shader Lab -->
+<article class="project-card group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-md transition-all duration-500 hover:shadow-xl flex flex-col justify-between min-h-[400px]" data-category="design-eng">
+<div class="w-full h-40 bg-surface-container p-space-md flex flex-col justify-between">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase text-on-surface-variant bg-surface/90 px-space-xs py-0.5 rounded w-max">Shader Sandbox</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Prism Shader Lab</h3>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Interactive playground compiling raw GLSL fragment code in-browser with live audio spectrum reactive uniforms.
+            </p>
+<div class="pt-space-sm flex items-center justify-between">
+<span class="font-meta-mono text-meta-mono text-secondary">WebGL2 • GLSL • Web Workers</span>
+<span class="material-symbols-outlined text-secondary text-sm">auto_fix_high</span>
+</div>
+</div>
+<!-- Overlay -->
+<div class="absolute inset-0 bg-primary-container/95 text-on-primary p-space-md flex flex-col justify-between opacity-0 translate-y-6 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto backdrop-blur-md">
+<div>
+<span class="font-meta-mono text-meta-mono text-secondary-fixed">Creative Engineering</span>
+<p class="font-headline-sm text-headline-sm mt-1">Prism Shader Lab</p>
+<p class="font-body-sm text-body-sm text-inverse-primary mt-2">
+                Experimenting with raymarching, Signed Distance Functions (SDFs), and simulated optical chromatic aberration.
+              </p>
+</div>
+<button class="open-modal-btn w-full py-2 rounded-lg bg-surface text-on-surface font-body-sm text-body-sm hover:bg-secondary-container transition-colors" data-project="prism" type="button">
+              Open GLSL Editor
+            </button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Interactive Project Details Modal -->
+<dialog class="fixed inset-0 z-50 bg-transparent p-4 md:p-10 max-w-4xl w-full backdrop:bg-on-surface/50 backdrop:backdrop-blur-sm m-auto" id="project-modal">
+<div class="bg-surface-container-lowest rounded-2xl shadow-2xl p-space-lg md:p-space-xl text-on-surface max-h-[85vh] overflow-y-auto relative flex flex-col gap-space-md">
+<button aria-label="Close modal" class="absolute top-space-md right-space-md p-2 rounded-full hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" id="close-modal" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="space-y-space-xs">
+<span class="font-meta-mono-bold text-meta-mono-bold text-secondary uppercase tracking-widest" id="modal-category">Engineering Specimen</span>
+<h3 class="font-display-lg text-headline-md text-on-surface" id="modal-title">Project Title</h3>
+<p class="font-meta-mono text-meta-mono text-on-surface-variant" id="modal-meta">Architecture Details</p>
+</div>
+<div class="h-64 w-full rounded-xl bg-surface-container overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="High-resolution editorial view of software architecture diagram on matte paper background with delicate golden linework" id="modal-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxf6iq8vMWH_5zCTEbH_5yXznHxZPqbFb90Z8RB92SreaR4URv1zpj34skqk0GIJmXEY_z_JILfOxZ4xS2jdc4NvAe_hVI0lFqVNtTEXtoHy4Cc1Qw4ii4AOIFcBEjIr3ZO24GHmTjozYPuqIpI_Glc1jQvmJR-l_IMOEBH4HpEHyeX0Mwa6RcEUG2k00iDqTFBZ2ipsO6IXv9n-pvX1ftnmYrAbq2WDJRS6Az0-c"/>
+</div>
+<div class="space-y-space-sm">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">System Architecture &amp; Delivery</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="modal-body">
+          Detailed technical commentary regarding the engineering decisions, performance budgets, and operational benchmarks established for this production release.
+        </p>
+</div>
+<div class="pt-space-sm flex flex-wrap gap-space-sm items-center justify-between border-t-0">
+<div class="flex flex-wrap gap-space-xs" id="modal-tags">
+<!-- Injected via JS -->
+</div>
+<div class="flex items-center gap-space-sm">
+<a class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-body-sm text-body-sm hover:bg-secondary transition-colors" data-path="contact" href="#">
+            Inquire About Similar Architecture
+          </a>
+</div>
+</div>
+</div>
+</dialog>
+<!-- Editorial Collaboration Banner -->
+<section class="w-full px-gutter md:px-gutter-desktop py-space-xl">
+<div class="max-w-7xl mx-auto rounded-2xl bg-gradient-to-br from-surface-container-high via-surface-container to-secondary-container p-space-lg md:p-space-xl shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-xl">
+<span class="font-meta-mono-bold text-meta-mono-bold uppercase tracking-widest text-secondary">Initiate Dialogue</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">
+          Looking for bespoke architecture or high-touch design engineering?
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Available for principal engineering roles, system advisory, and select independent consulting engagements.
+        </p>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-lg py-3 rounded-lg bg-primary-container text-on-primary font-body-md text-body-md hover:bg-secondary transition-all duration-200 shadow-md hover:shadow-lg" data-path="contact" href="#">
+<span>Get in Touch with Mohammad</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+<script>
+(function() {
+  // Filter pill logic
+  const pills = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('.project-card');
+  const statsBadge = document.getElementById('stats-badge');
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', function() {
+      // Toggle active visual states
+      pills.forEach(p => {
+        p.classList.remove('bg-secondary', 'text-surface-container-lowest', 'shadow-sm');
+        p.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      this.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      this.classList.add('bg-secondary', 'text-surface-container-lowest', 'shadow-sm');
+
+      const filter = this.getAttribute('data-filter');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const categories = card.getAttribute('data-category') || '';
+        if (filter === 'all' || categories.includes(filter)) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (statsBadge) {
+        statsBadge.textContent = `${visibleCount} Documented Work${visibleCount === 1 ? '' : 's'}`;
+      }
+    });
+  });
+
+  // Modal logic
+  const modal = document.getElementById('project-modal');
+  const closeBtn = document.getElementById('close-modal');
+  const openButtons = document.querySelectorAll('.open-modal-btn');
+
+  const projectDetails = {
+    aura: {
+      category: 'Headless E-Commerce Monolith',
+      title: 'Aura Luxury Commerce Storefront',
+      meta: 'Next.js 14 · Salesforce OCAPI · Redis Edge Cache · Sub-100ms TTFB',
+      body: 'Engineered for luxury multi-currency commerce handling sudden flash drop surges. Deployed custom caching adapters over Salesforce B2C with automated invalidations, zero layout shift animations, and accessibility scores of 100 on Lighthouse.',
+      tags: ['Next.js', 'Salesforce', 'TypeScript', 'Tailwind', 'Redis']
+    },
+    synapse: {
+      category: 'Real-Time Distributed Telemetry',
+      title: 'Synapse Real-Time Engine',
+      meta: 'NestJS · WebSocket Microservices · Redis Streams · Prometheus',
+      body: 'Constructed an event ingestion pipeline that streams live IoT telemetry at high frequency. Features backpressure handling, worker thread isolation for deserialization, and automated fault-recovery cluster nodes.',
+      tags: ['NestJS', 'Node.js', 'Docker', 'WebSockets', 'Telemetry']
+    },
+    crestview: {
+      category: 'Machine Intelligence Infrastructure',
+      title: 'Crestview Document Intelligence',
+      meta: 'Python & Node API · Vector Embeddings · OCR · GCP Cloud Run',
+      body: 'Engineered an automated parsing engine for unstructured legal documents. Translates scanned contracts into structured vector spaces with semantic search retrieval times averaging 45ms.',
+      tags: ['Vector Search', 'Node.js', 'OCR', 'GCP']
+    },
+    verve: {
+      category: 'Enterprise Design Systems',
+      title: 'Verve Multi-Brand Token Architecture',
+      meta: 'React 18 · Radix UI · Style Dictionary · Zero-Runtime Tokens',
+      body: 'Architected design tokens and primitives distributed as headless npm packages across 14 enterprise products. Integrated visual regression tests via Playwright and automated token publication workflows.',
+      tags: ['Design Systems', 'React', 'TypeScript', 'Tokens']
+    },
+    echo: {
+      category: 'Generative Audio Computing',
+      title: 'Echo Spatial Soundscape',
+      meta: 'WebAudio API · Three.js · Custom Fragment Shaders',
+      body: 'A browser-based generative ambient instrument combining mathematical harmonic scales with WebGL frequency-reactive geometric forms for calming workflow immersion.',
+      tags: ['WebAudio', 'Three.js', 'GLSL', 'Creative']
+    },
+    kite: {
+      category: 'Fintech Security Engine',
+      title: 'Kite Mobile Wallet Infrastructure',
+      meta: 'React · WebAuthn · PCI-DSS Architecture · Cloudflare Workers',
+      body: 'Implemented end-to-end client encryption protocols and passkey authentication for mobile web banking, eliminating password leakage vulnerabilities while accelerating verification velocity.',
+      tags: ['Security', 'Fintech', 'WebAuthn', 'React']
+    },
+    loom: {
+      category: 'Multiplayer Collaborative Canvas',
+      title: 'Loom Distributed Whiteboard',
+      meta: 'Yjs CRDT · Canvas 2D / WebGL · WebSockets & WebRTC',
+      body: 'Real-time collaborative diagramming engine capable of synchronizing hundreds of continuous cursor movements, vector shapes, and undo-redo stacks without merge conflicts or state corruption.',
+      tags: ['CRDT', 'Yjs', 'Canvas', 'Multiplayer']
+    },
+    chronicle: {
+      category: 'Prose Publishing Engine',
+      title: 'Chronicle Markdown CMS',
+      meta: 'Next.js App Router · IndexedDB · GitHub GraphQL Sync',
+      body: 'Custom authoring workbench built for technical writers. Features offline resilience, semantic outline generation, and instantaneous markdown parsing with live typography previews.',
+      tags: ['Publishing', 'Markdown', 'Offline-First']
+    },
+    atlas: {
+      category: 'Graph Heuristics & Logistics',
+      title: 'Atlas Fleet Dispatcher',
+      meta: 'Node.js · C++ Addons · Mapbox GL · Simulated Annealing',
+      body: 'Optimized vehicular routing engine addressing traveling salesperson and time-window delivery problems across metropolitan density zones.',
+      tags: ['Algorithms', 'Logistics', 'Node.js']
+    },
+    prism: {
+      category: 'Computer Graphics Playground',
+      title: 'Prism Shader Workbench',
+      meta: 'WebGL2 · GLSL · Live Compilation · Raymarching',
+      body: 'Educational and experimental workspace for testing post-processing fragment shaders, volume rendering, and optical aberrations in real-time within modern desktop browsers.',
+      tags: ['WebGL', 'GLSL', 'Shaders', 'Creative']
+    }
+  };
+
+  openButtons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const pKey = this.getAttribute('data-project');
+      const data = projectDetails[pKey];
+      if (!data) return;
+
+      document.getElementById('modal-category').textContent = data.category;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-meta').textContent = data.meta;
+      document.getElementById('modal-body').textContent = data.body;
+
+      const tagsContainer = document.getElementById('modal-tags');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.className = 'px-2 py-1 rounded bg-surface-container text-on-surface-variant font-meta-mono text-meta-mono';
+        span.textContent = tag;
+        tagsContainer.appendChild(span);
+      });
+
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      }
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      if (typeof modal.close === 'function') {
+        modal.close();
+      }
+    });
+  }
+
+  modal.addEventListener('click', (e) => {
+    const rect = modal.getBoundingClientRect();
+    if (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    ) {
+      modal.close();
+    }
+  });
+})();
+</script></main><footer class="w-full bg-surface-container-low"><div class="w-full px-gutter md:px-gutter-desktop py-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-xs text-on-surface-variant"><span class="font-meta-mono text-meta-mono uppercase">Mohammad Iqram © 2025</span></div><div class="flex items-center gap-space-lg"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="overview" href="#">Overview</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="selected-work" href="#">Selected Work</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="all-projects" href="#">Ledger</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Inquiries</a></div><div class="text-right"><span class="font-meta-mono text-meta-mono text-on-surface-variant tracking-wider">Crafted with care · Playfair &amp; Space Mono</span></div></div></footer><script>(function(){const follower=document.getElementById('cursor-follower');const dot=document.getElementById('cursor-dot');if(!follower||!dot)return;let posX=0,posY=0;let mouseX=0,mouseY=0;window.addEventListener('mousemove',function(e){mouseX=e.clientX;mouseY=e.clientY;dot.style.transform=`translate(calc(${mouseX}px - 50%), calc(${mouseY}px - 50%))`;});function render(){posX+=(mouseX-posX)*0.15;posY+=(mouseY-posY)*0.15;follower.style.transform=`translate(calc(${posX}px - 50%), calc(${posY}px - 50%))`;requestAnimationFrame(render);}requestAnimationFrame(render);document.querySelectorAll('a, button, input, [role="button"]').forEach(function(el){el.addEventListener('mouseenter',function(){document.body.classList.add('cursor-hover');});el.addEventListener('mouseleave',function(){document.body.classList.remove('cursor-hover');});});})();</script></body></html>
